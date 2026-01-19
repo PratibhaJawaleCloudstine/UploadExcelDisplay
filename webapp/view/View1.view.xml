@@ -1,0 +1,81 @@
+<mvc:View controllerName="fileuploadnsp.fileuploadapp.controller.View1"
+   xmlns:mvc="sap.ui.core.mvc"
+  xmlns="sap.m"
+  xmlns:unified="sap.ui.unified">
+
+  <Page title="Effort Excel Upload">
+    <content>
+
+      <unified:FileUploader
+        id="fileUploader"
+        fileType="xlsx,xls,csv"
+        change="onFileUpload"
+        placeholder="Upload Excel / CSV"
+        width="350px"/>
+
+      <Table
+        id="excelTable"
+        items="{/ExcelData}"
+        growing="true"
+        growingScrollToLoad="true">
+
+        <columns>
+          <Column><Text text="Date"/></Column>
+          <Column><Text text="Billing Month"/></Column>
+          <Column><Text text="Ticket / Project"/></Column>
+          <Column><Text text="Object Id"/></Column>
+          <Column><Text text="Description"/></Column>
+          <Column><Text text="Tech / Mod"/></Column>
+          <Column><Text text="Consultant"/></Column>
+          <Column><Text text="Type"/></Column>
+          <Column><Text text="Effort Category"/></Column>
+          <Column><Text text="Efforts (Hrs)"/></Column>
+        </columns>
+
+        <items>
+          <ColumnListItem>
+            <cells>
+             <Text
+  text="{
+    path: 'date',
+    type: 'sap.ui.model.type.Date',
+    formatOptions: {
+      pattern: 'dd/MM/yyyy'
+    }
+  }"/>
+
+              <Text
+  text="{
+    path: 'billingMonth',
+    type: 'sap.ui.model.type.Date',
+    formatOptions: {
+      pattern: 'MMM-yy'
+    }
+  }"/>
+
+              <Text text="{ticketProject}"/>
+              <Text text="{objectId}"/>
+              <Text text="{description}"/>
+              <Text text="{techMod}"/>
+              <Text text="{consultantName}"/>
+              <Text text="{funcTech}"/>
+              <Text text="{effortCategory}"/>
+              <Text text="{efforts}"/>
+            </cells>
+          </ColumnListItem>
+        </items>
+
+      </Table>
+<VBox class="sapUiSmallMarginTop sapUiLargeMarginEnd">
+  <HBox justifyContent="End">
+    <Text text="Total Efforts (Hrs): " class="boldText"/>
+    <Text
+      text="{/TotalEfforts}"
+      class="sapUiSmallMarginBegin boldText"
+      />
+  </HBox>
+</VBox>
+
+    </content>
+  </Page>
+</mvc:View>
